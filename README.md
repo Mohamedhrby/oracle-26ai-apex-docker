@@ -1,5 +1,7 @@
 # Dockerized Oracle 26ai + APEX stack
 
+![License: MIT](https://img.shields.io/badge/License-MIT-informational) [![harby.dev](https://img.shields.io/badge/harby.dev-templates-C74634)](https://harby.dev/templates) ![Oracle 26ai](https://img.shields.io/badge/Oracle-26ai%20Free-F80000?logo=oracle&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
+
 A clean, reproducible local stack — **Oracle 26ai Free database + ORDS + APEX 26.1** — in two official containers, with your data on a persistent volume. This is the companion template to [Guide #1 on harby.dev](https://harby.dev/learn/install-oracle-26ai-apex-docker).
 
 The exact same `docker-compose.yml` moves to a cloud VM unchanged.

@@ -1,0 +1,8 @@
+# Normalise line endings so the repo is consistent across OSes.
+* text=auto eol=lf
+# Shell scripts MUST stay LF or they break on Linux/macOS.
+*.sh text eol=lf
+# Binaries
+*.png binary
+*.jpg binary
+*.zip binary
