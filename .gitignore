@@ -1,0 +1,10 @@
+# Secrets — never commit
+.env
+
+# APEX install artifacts (downloaded locally, not versioned)
+apex/apex_*.zip
+apex/apex/
+
+# OS noise
+.DS_Store
+Thumbs.db

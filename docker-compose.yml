@@ -1,0 +1,45 @@
+name: oracle-26ai-apex
+
+# Oracle 26ai Free + ORDS + APEX — local stack in two official containers.
+# DB files and ORDS config live in named volumes, so `docker compose down`
+# keeps your data (use `down -v` for a full reset).
+#
+# First run pulls ~9 GB and initialises the database — give it a few minutes.
+# See README.md for the one-time Oracle Container Registry login + APEX install.
+
+services:
+  database:
+    image: container-registry.oracle.com/database/free:latest
+    container_name: ora26ai-db
+    restart: unless-stopped
+    environment:
+      ORACLE_PWD: ${ORACLE_PWD:?set ORACLE_PWD in .env}   # SYS / SYSTEM / PDBADMIN
+      ORACLE_CHARACTERSET: AL32UTF8
+    ports:
+      - "1521:1521"   # SQL*Net listener
+      - "5500:5500"   # EM Express (https://localhost:5500/em)
+    volumes:
+      - oradata:/opt/oracle/oradata   # persistent database files
+    # The image ships its own HEALTHCHECK; ORDS waits on it below.
+
+  ords:
+    image: container-registry.oracle.com/database/ords:latest
+    container_name: ora26ai-ords
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      ORACLE_HOST: database
+      ORACLE_PORT: 1521
+      ORACLE_SERVICE: FREEPDB1
+      ORACLE_PWD: ${ORACLE_PWD:?set ORACLE_PWD in .env}   # SYS password (install)
+      ORDS_PWD: ${ORDS_PWD:?set ORDS_PWD in .env}         # ORDS_PUBLIC_USER
+    ports:
+      - "8080:8888"   # ORDS/APEX  ->  http://localhost:8080/ords/
+    volumes:
+      - ords_config:/opt/oracle/ords/config/ords
+
+volumes:
+  oradata:
+  ords_config:
