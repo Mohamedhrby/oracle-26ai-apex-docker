@@ -43,14 +43,14 @@ docker compose up -d
 docker compose logs -f ords    # wait for "Starting the Oracle REST Data Services instance"
 
 # 5. Replace the installer's default APEX admin password with yours
-./scripts/set-admin-password.sh
+./scripts/set-admin-password.sh   # Windows PowerShell: .\scripts\set-admin-password.ps1
 ```
 
 Open **http://localhost:8080/ords/apex**, sign in to workspace **INTERNAL** as
 **ADMIN** with `APEX_ADMIN_PWD`, and create your first workspace.
 
-On Windows, run the `.sh` scripts from Git Bash or WSL; `get-apex.ps1` is
-there for plain PowerShell.
+On Windows every script has a PowerShell twin (`.ps1`), so Git Bash or WSL
+is optional.
 
 ## Connection cheat sheet
 
